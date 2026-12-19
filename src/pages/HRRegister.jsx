@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import './HRRegister.css'
 
-export default function HRRegister() {
+export default function HRRegister({ onRegisterSuccess }) {
 
   const [form, setForm] = useState({
     username: '',
@@ -47,8 +47,9 @@ export default function HRRegister() {
         throw new Error(data.message || 'Registration failed')
       }
 
-      alert(data.message)
+      alert('Registration Successful! Please Login.')
 
+      // Clear form
       setForm({
         username: '',
         email: '',
@@ -56,6 +57,9 @@ export default function HRRegister() {
         confirmPassword: '',
         hrCategory: ''
       })
+
+      // Navigate to Login page
+      onRegisterSuccess()
 
     } catch (error) {
       console.error('Registration Error:', error)
@@ -68,7 +72,6 @@ export default function HRRegister() {
 
   return (
     <div className="register-page">
-
       <div className="register-card">
 
         <h1>AKTWINS</h1>
@@ -100,9 +103,7 @@ export default function HRRegister() {
             required
           />
 
-          {/* HR Category Selection */}
           <label>Select HR Category</label>
-
           <select
             value={form.hrCategory}
             onChange={(e) =>
@@ -148,7 +149,6 @@ export default function HRRegister() {
         </p>
 
       </div>
-
     </div>
   )
 }
