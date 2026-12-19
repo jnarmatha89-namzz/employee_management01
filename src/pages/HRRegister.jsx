@@ -31,7 +31,7 @@ export default function HRRegister() {
       setLoading(true)
 
       const response = await fetch(
-        'http://https://aktwins-backend.onrender.com/api/hr/register',
+        'https://aktwins-backend.onrender.com/api/hr/register',
         {
           method: 'POST',
           headers: {

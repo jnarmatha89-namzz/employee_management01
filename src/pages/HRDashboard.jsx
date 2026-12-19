@@ -41,7 +41,7 @@ export default function HRDashboard({
       setLoading(true)
 
       const response = await fetch(
-        'http://https://aktwins-backend.onrender.com/api/hr/employees',
+        'https://aktwins-backend.onrender.com/api/hr/employees',
         {
           method: 'GET',
           headers: {
@@ -102,8 +102,8 @@ export default function HRDashboard({
     e.preventDefault()
 
     const url = editingId
-      ? `http://https://aktwins-backend.onrender.com/api/hr/employees/${editingId}`
-      : 'http://https://aktwins-backend.onrender.com/api/hr/employees'
+      ? `https://aktwins-backend.onrender.com/api/hr/employees/${editingId}`
+      : 'https://aktwins-backend.onrender.com/api/hr/employees'
 
     try {
       setLoading(true)
@@ -179,7 +179,7 @@ export default function HRDashboard({
 
     try {
       const response = await fetch(
-        `http://https://aktwins-backend.onrender.com/api/hr/employees/${id}`,
+        `https://aktwins-backend.onrender.com/api/hr/employees/${id}`,
         {
           method: 'DELETE',
           headers: {

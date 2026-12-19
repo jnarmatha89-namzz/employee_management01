@@ -21,7 +21,7 @@ export default function HRLogin({
       setLoading(true)
 
       const response = await fetch(
-        'http://https://aktwins-backend.onrender.com/api/hr/login',
+        'https://aktwins-backend.onrender.com/api/hr/login',
         {
           method: 'POST',
           headers: {

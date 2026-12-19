@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import './salary.css'
 import '@fontsource/poppins/400.css'
 import '@fontsource/poppins/600.css'
-const API = 'http://https://aktwins-backend.onrender.com/api/hr'
+const API = 'https://aktwins-backend.onrender.com/api/hr'
 
 const getCurrentMonth = () => {
   const now = new Date()
