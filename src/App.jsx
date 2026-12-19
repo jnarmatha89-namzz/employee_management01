@@ -25,7 +25,7 @@ export default function App() {
 
       try {
         const response = await fetch(
-          'http://aktwins-backend.onrender.com/api/hr/profile',
+          'http://127.0.0.1:5000',
           {
             method: 'GET',
             headers: {
