@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.login-page {
+  --blue: #3f62a3;
+  --blue-dark: #2f4b82;
+  --green: #a0c905;
+  --orange: #ec9108;
+  --red: #e14329;
+  --ink: #1f2430;
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Poppins, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(84, 121, 191, 0.22), transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(225, 67, 41, 0.16), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(236, 145, 8, 0.2), transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(160, 201, 5, 0.2), transparent 40%),
+    #f7f7f7;
+}
+
+.login-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(31, 36, 48, 0.12);
+  animation: card-in 0.6s ease-out both;
+}
+
+/* 4-colour brand strip on top */
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--green) 25%, var(--blue) 25% 50%,
+    var(--orange) 50% 75%, var(--red) 75%);
+}
+
+.login-card h1 {
+  text-align: center;
+  color: var(--ink);
+  font-size: 28px;
+  letter-spacing: 5px;
+}
+
+/* Aktwins logo above the name */
+.login-card h1::before {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 68px;
+  margin: 0 auto 10px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%2725%2050%20460%20391%27%3E%3Cpath%20fill%3D%27%23a0c905%27%20d%3D%27M218%20316L235%20316L264%20369L225%20369C205%20369%20198%20377%20191%20392L170%20439L121%20439L154%20364C168%20332%20188%20317%20218%20316Z%27/%3E%3Cpath%20fill%3D%27%235479bf%27%20d%3D%27M155%20231L194%20231L224%20287L191%20287C168%20287%20158%20298%20150%20316L93%20439L27%20439L97%20280C110%20250%20128%20232%20155%20231Z%27/%3E%3Cpath%20fill%3D%27%23ec9108%27%20d%3D%27M159%20140L212%20140C245%20140%20258%20158%20267%20177L389%20439L329%20439L224%20224C216%20207%20205%20197%20188%20197L133%20197Z%27/%3E%3Cpath%20fill%3D%27%23e14329%27%20d%3D%27M189%2062Q218%2052%20250%2052C285%2052%20299%2072%20309%2092L483%20439L425%20439L262%20125C255%20111%20245%20107%20230%20107L171%20107Z%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.login-card > p {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+  margin: 4px 0 24px;
+}
+
+.login-card h2 {
+  text-align: center;
+  color: var(--ink);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.login-card label {
+  display: block;
+  margin: 15px 0 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px 14px;
+  background: #f7f8fa;
+  border: 1.5px solid #e3e6ec;
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.login-card input:focus {
+  background: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(84, 121, 191, 0.18);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.login-card button:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(63, 98, 163, 0.35);
+}
+
+.login-card button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.login-card .login-footer {
+  margin: 22px 0 0;
+  font-size: 12px;
+}
+
+.create-account {
+  text-align: center;
+  margin-top: 22px;
+  color: #555;
+  font-size: 14px;
+}
+
+.login-card .create-account button {
+  width: auto;
+  margin: 0 0 0 5px;
+  padding: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 14px;
+  box-shadow: none;
+  transform: none;
+}
+
+.login-card .create-account button:hover {
+  text-decoration: underline;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (max-width: 480px) {
+  .login-card { padding: 32px 22px; }
+}
